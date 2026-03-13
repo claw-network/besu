@@ -27,6 +27,7 @@ import org.hyperledger.besu.ethereum.core.PrivacyParameters;
 import org.hyperledger.besu.ethereum.mainnet.precompiles.privacy.FlexiblePrivacyPrecompiledContract;
 import org.hyperledger.besu.ethereum.mainnet.precompiles.privacy.PrivacyPrecompiledContract;
 import org.hyperledger.besu.evm.gascalculator.GasCalculator;
+import org.hyperledger.besu.evm.precompile.Ed25519VerifyPrecompiledContract;
 import org.hyperledger.besu.evm.precompile.PrecompileContractRegistry;
 
 import org.junit.jupiter.api.Test;
@@ -78,5 +79,23 @@ public class MainnetPrecompiledContractRegistriesTest {
 
     assertThat(reg.get(FLEXIBLE_PRIVACY)).isNull();
     assertThat(reg.get(DEFAULT_PRIVACY)).isNull();
+  }
+
+  @Test
+  public void frontierRegistryContainsEd25519Precompile() {
+    final PrecompileContractRegistry frontierRegistry =
+        MainnetPrecompiledContractRegistries.frontier(config);
+
+    assertThat(frontierRegistry.get(Ed25519VerifyPrecompiledContract.ADDRESS))
+        .isInstanceOf(Ed25519VerifyPrecompiledContract.class);
+  }
+
+  @Test
+  public void cancunRegistryContainsEd25519Precompile() {
+    final PrecompileContractRegistry cancunRegistry =
+        MainnetPrecompiledContractRegistries.cancun(config);
+
+    assertThat(cancunRegistry.get(Ed25519VerifyPrecompiledContract.ADDRESS))
+        .isInstanceOf(Ed25519VerifyPrecompiledContract.class);
   }
 }
